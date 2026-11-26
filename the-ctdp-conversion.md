@@ -142,9 +142,9 @@ As seen with Kunos, normally you chose between a grooved 3D tyre model like they
 
 Looking inside the tyre, we saw an area of improvement : the brakes. CTDP had the brake and disc fully embedded in the calliper. Instead we wanted something a little more "dynamic" and fully detached from the calliper. So for each brake, I have removed the part through face deletion to remove the brakes and discs. And then used the brake and disc I used for the 2008 mod. This allowed for the disc to actually spin, and also glow using AC disc shader, while having the calliper separated and which I can remap the UV to use the carbon trick I used for the suspension. Resulting in a better looking calliper from onboard view, and better disc/brake from the external POV.&#x20;
 
-<figure><img src=".gitbook/assets/image (3).png" alt=""><figcaption><p>My brake disc and pad</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (3) (1).png" alt=""><figcaption><p>My brake disc and pad</p></figcaption></figure>
 
-<figure><img src=".gitbook/assets/image (4).png" alt=""><figcaption><p>CTDP base brake disc and pad</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (4) (1).png" alt=""><figcaption><p>CTDP base brake disc and pad</p></figcaption></figure>
 
 Lastly on the topic of optimization, space and lods. Converting all the aero specs meant that the total space usage would be high and I'm not rich either, I run a small 500GB external hard drive on which it remained 8GB. So I can't invest myself into eating space as if we don't live in the RAM apocalypse world. This meant for example that to save space, I exported the "addons" (understand each car race spec .kn5 as seen before) without textures.&#x20;
 
@@ -154,15 +154,15 @@ Like that, it pulls textures from the main .kn5, which act as a shared resources
 
 As for Lods, the most expensive object in the main .kn5 is the tyres. As most round objects, to achieve a good looking round tyre without having the feeling of "low poly" (and especially for the grooved model) the tyres needed lot of triangles. Fortunately, CTDP being decades old model made for weaker PC, meant we have a free budget for triangles. Kunos pipeline advise LOD A to have around 150k-300k triangles, so we could improve the tyres shape and get the LOD A of cars reaching 120k triangles. Then in LOD B we use a lesser quality version for the tyres while still retaining the LOD A car which bring the triangle count down to 50k, so well within the LOD B/LOD C triangle budget Kunos recommended. (triangle numbers also count the 2 tyres being included in the kn5, the slick and grooved model).
 
-<figure><img src=".gitbook/assets/image (1).png" alt=""><figcaption><p>The lod B tyre</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1) (1).png" alt=""><figcaption><p>The lod B tyre</p></figcaption></figure>
 
-<figure><img src=".gitbook/assets/image.png" alt=""><figcaption><p>The LOD A tyre</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (7).png" alt=""><figcaption><p>The LOD A tyre</p></figcaption></figure>
 
 This also makes it a lot much better as players won't notice anything when the game engine switchs from LOD A/B/C, and in fact, since the LOD B is well within LOD C budget. So LOD B is also used as LOD C, the only difference aside tyres is the lack of steering wheel leds and dash, so that there is no computational power lost trying to animate these on the AI cars. This is also very good for the sake of the race spec versions. As I don't need to provide lods of each race spec .kn5 to fit in LOD B/C, so the config will also swap objects with a single .kn5 on all 3 LOD A/B/C, making it a lot more manageable.
 
 LOD D however isn't the same story, since it's the far away lod. Building the LOD D with the lowest LOD object from the main CTDP mod, as well as decimated tyres. But on the matter of race specs, since the LOD D is not "noticeable", only the major race spec changes gets a lod version. For example the Super Aguri which SA06 changes the mapping, I also had to provide a lod D version of that race spec.
 
-<figure><img src=".gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (2) (1).png" alt=""><figcaption></figcaption></figure>
 
 All objects with the same material were merged in a single objects, making it goes from 120 objects in LOD B to 25 objects in LOD D, as well as 50k to 5k triangles. So well withing the 5k-20k range recommanded by Kunos. I'll have to thank zsolt\_mol for forcing me to study LOD optimisation when I released the 2007 MMG conversion, and making changes and benchmark so that league racing with the cars reached the highest fps possible. This mod also was optimized in that regard.&#x20;
 
@@ -184,11 +184,11 @@ For other teams we had 3 choices.&#x20;
 
 For V1 release, 3rd option was picked. Why? Because I managed to find two pictures essentially.<br>
 
-<figure><img src=".gitbook/assets/image (5).png" alt=""><figcaption><p>One of the rare moment an onboard view shows something meaningful</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (5) (1).png" alt=""><figcaption><p>One of the rare moment an onboard view shows something meaningful</p></figcaption></figure>
 
-<figure><img src=".gitbook/assets/image (7).png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (7) (1).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src=".gitbook/assets/image (6).png" alt=""><figcaption><p>Redbull steering wheel</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (6) (1).png" alt=""><figcaption><p>Redbull steering wheel</p></figcaption></figure>
 
 I always wondered if the dash background should have been black, or more grey like a calculator display, but based on the informations available and especially that honda onboard, I settled for a black background and red led informations. Other teams steering wheels seemed to have the same composition. Redbull I was considering having a grey backlight because the display gave me huge calculator display vibe, but the fact that the RPM on top is red digits on a black background made me use a black background instead for the sake of consistency.\
 \
@@ -229,3 +229,59 @@ Replicating these changes made the R26 go from this to this, which is a lot clos
 <figure><img src=".gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src=".gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
+
+To achieve this, I have heavily relied on the Codemaster R26 to improve the CTDP model. While taking measurements.\
+<br>
+
+<figure><img src=".gitbook/assets/image (244).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (245).png" alt=""><figcaption></figcaption></figure>
+
+If you draw a straight line on the cockpit, you can notice that the moment the angle coming from the chassis and the angle toward the nose changes around the cockpit mirror for the 2nd picture which is codemaster, while in CTDP that change occurs later on the nose. \
+\
+Which explains why the CTDP model felt a little bulky, while the Codemaster one was a lot more curvy do to that angle change happening much sooner
+
+<figure><img src=".gitbook/assets/image (246).png" alt=""><figcaption></figcaption></figure>
+
+VS Codemaster
+
+<figure><img src=".gitbook/assets/image (247).png" alt=""><figcaption></figcaption></figure>
+
+The air intake on the nose has been added&#x20;
+
+<figure><img src=".gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+
+Mirrors got bigger to match reality&#x20;
+
+<figure><img src=".gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
+
+size of the screws got smaller
+
+<figure><img src=".gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+
+The antenna have been remade, to fit more what the pictures and the minichamp model I got had.\
+<br>
+
+<figure><img src=".gitbook/assets/image (4).png" alt=""><figcaption></figcaption></figure>
+
+Minichamps model heavily carried the design changes, because I thought that the R26 model published by Renault on sketchfab for the Renault Museum would be accurate, but noooooooo the model was after many investigation really shit. Even codemaster did a better job.<br>
+
+<figure><img src=".gitbook/assets/image (5).png" alt=""><figcaption></figcaption></figure>
+
+But I'm not sure about the bent antenna, and the bar too. I haven't seen that in getsy images, but the minichamp also had it for the canada version<br>
+
+<figure><img src=".gitbook/assets/image (239).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (240).png" alt=""><figcaption></figcaption></figure>
+
+Getsy wins, so I removed the bar, and made the antenna not bent.&#x20;
+
+<figure><img src=".gitbook/assets/image (241).png" alt=""><figcaption></figcaption></figure>
+
+Lastly the most important detail on the car.......\
+\
+THE BULDGE
+
+<figure><img src=".gitbook/assets/image (242).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src=".gitbook/assets/image (243).png" alt=""><figcaption></figcaption></figure>
